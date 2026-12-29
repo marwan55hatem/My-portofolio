@@ -12,7 +12,7 @@ order: 3
 task: "Cited answers, summaries and practice exams from a student's own lectures"
 result: "Right page ranked first for 24 of 24 test questions on a 631-page course"
 ---
-![Asking a question in Zatoona, with the source line highlighted on the slide](../../assets/projects/zatoona.jpg)
+![Zatoona olive logo above a lecture slide with the source line highlighted](../../assets/projects/zatoona-cover.png)
 
 ## The problem
 

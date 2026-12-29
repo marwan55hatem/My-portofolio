@@ -1,0 +1,32 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<section class="hero" id="home">
+  <div class="scene" id="scene" aria-hidden="true"></div>
+  <div class="hero-text wrap">
+    <div>
+      <h1>Marwan Hatem</h1>
+      <p class="role">AI engineer in Cairo. I train models and build the software around them.</p>
+      <div class="hero-btns">
+        <a class="btn primary" href="#projects">See my projects</a>
+        <a class="btn ghost" href={`${base}/Marwan_Hatem_CV.pdf`} target="_blank" rel="noopener">View CV</a>
+      </div>
+    </div>
+    <div class="scene-note" id="note" hidden>
+      <p>These are 631 pages, the size of the course Zatoona was tested on. It searches them all and shows the student the page behind its answer.</p>
+      <button type="button" id="again" disabled>Find another page</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  const host = document.getElementById('scene')!;
+  const note = document.getElementById('note')!;
+  const again = document.getElementById('again') as HTMLButtonElement;
+  import('../scripts/pages-scene').then(async ({ startScene }) => {
+    await document.fonts.load('600 26px "Mona Sans"').catch(() => {});
+    const scene = startScene(host, () => { again.disabled = false; });
+    host.classList.add('on'); note.hidden = false;
+    again.addEventListener('click', () => { again.disabled = true; scene.another(); });
+  }).catch(() => { /* No WebGL: the name and links still stand on the plain background. */ });
+</script>

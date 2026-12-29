@@ -3,6 +3,10 @@ import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Inference from '../components/Inference.astro';
+import Hero from '../components/Hero.astro';
+import officeShot from '../assets/projects/ai-office-assistant-cover.png';
+import analystShot from '../assets/projects/ai-analyst-platform-cover.png';
+import zatoonaShot from '../assets/projects/zatoona-cover.png';
 import jelecom from '../assets/certs/jelcom-ml.png';
 import aou from '../assets/certs/aou-ml.png';
 import depi from '../assets/certs/depi-data-engineer.png';
@@ -11,7 +15,11 @@ import diploma from '../assets/certs/advanced-ai-diploma.png';
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-const focus = ['Computer Vision', 'Deep Learning', 'NLP', 'LLMs', 'RAG', 'Automation'];
+const shots: Record<string, { img: ImageMetadata; alt: string }> = {
+  'ai-office-assistant': { img: officeShot, alt: 'Office Assistant website, with the line Focus, measured. Privately. above a team focus chart with example data' },
+  'ai-analyst-platform': { img: analystShot, alt: 'Analyst logo above a revenue forecast chart, shown with synthetic data' },
+  zatoona: { img: zatoonaShot, alt: 'Zatoona olive logo above a lecture slide with the source line highlighted' },
+};
 const education = [
   ['Sep 2023 – Feb 2027', 'BSc in Artificial Intelligence, Arab Open University', 'Machine learning and deep learning coursework, Cairo.'],
 ];
@@ -61,36 +69,27 @@ const experience = [
 ];
 ---
 <Base>
+  <Hero />
+  <section class="wrap work" id="projects">
+    <h2>Projects</h2>
+    {projects.map((p) => (
+      <article class="project">
+        <a class="shot" href={`${base}/projects/${p.id}/`} tabindex="-1" aria-hidden="true">
+          <Image src={shots[p.id].img} alt={shots[p.id].alt} widths={[480, 800, 1280]} sizes="(min-width:960px) 700px, 100vw" loading="lazy" />
+        </a>
+        <div>
+          <h3><a href={`${base}/projects/${p.id}/`}>{p.data.title}</a></h3>
+          <p>{p.data.summary}</p>
+          <p class="proof">{p.data.result}</p>
+          <p class="built">{p.data.tags.join(', ')}</p>
+          <a class="more" href={`${base}/projects/${p.id}/`}>How {p.data.title.replace(/ \(.*/, '')} was built</a>
+        </div>
+      </article>
+    ))}
+  </section>
+  <section class="wrap ask"><Inference /></section>
   <div class="wrap card">
     <div class="main">
-      <section class="intro" id="home">
-        <h1>Marwan Hatem</h1>
-        <p class="role">AI engineer in Cairo. I train models and build the software around them.</p>
-        <ul class="tags" aria-label="Focus areas">{focus.map((f) => <li>{f}</li>)}</ul>
-        <div class="mobile-cta">
-          <a class="btn primary" href={`${base}/Marwan_Hatem_CV.pdf`} target="_blank" rel="noopener">View CV</a>
-          <a class="btn ghost" href="#contact">Contact</a>
-        </div>
-        <Inference />
-      </section>
-
-      <section id="projects">
-        <h2>Projects</h2>
-        <table class="results">
-          <thead><tr><th scope="col">Project</th><th scope="col">Task</th><th scope="col">Result</th></tr></thead>
-          <tbody>
-            {projects.map((p) => (
-              <tr>
-                <td><a href={`${base}/projects/${p.id}/`}>{p.data.title}</a><small>{p.data.tags.join(', ')}</small></td>
-                <td>{p.data.task}</td>
-                <td>{p.data.result}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        <p class="muted" style="margin-top:14px;font-size:15px">Select a project name to read how it was built.</p>
-      </section>
-
       <section id="experience">
         <h2>Experience</h2>
         <p class="muted" style="margin-bottom:8px">Professional training programs, each completed with a certificate.</p>

@@ -34,40 +34,21 @@ const person = {
   <meta name="twitter:card" content="summary" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <script is:inline>
-    (function () {
-      var t = null;
-      try { t = localStorage.getItem('theme'); } catch (e) {}
-      if (!t && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
-      document.documentElement.dataset.theme = t || 'light';
-    })();
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..800&display=swap" rel="stylesheet" />
+  <meta name="theme-color" content="#0e222b" />
   <script type="application/ld+json" set:html={JSON.stringify(person)} />
 </head>
 <body>
   <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-[var(--surface)] focus:px-4 focus:py-2">Skip to content</a>
   <header class="bar">
     <div class="wrap">
-      <a href={home} class="repo"><span>marwan-hatem /</span> <b>ai-engineer</b></a>
+      <a href={home} class="repo">Marwan Hatem</a>
       <nav aria-label="Sections">
         {links.map(([l, h]) => <a href={home + h}>{l}</a>)}
       </nav>
-      <button class="theme-btn" id="theme" type="button" aria-label="Switch colour theme">Dark</button>
     </div>
   </header>
   <main id="main"><slot /></main>
   <footer><div class="wrap">© {new Date().getFullYear()} Marwan Hatem, Cairo</div></footer>
-  <script>
-    const root = document.documentElement;
-    const btn = document.getElementById('theme')!;
-    const label = () => { btn.textContent = root.dataset.theme === 'dark' ? 'Light' : 'Dark'; };
-    label();
-    btn.addEventListener('click', () => {
-      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-      try { localStorage.setItem('theme', root.dataset.theme); } catch {}
-      label();
-    });
-  </script>
 </body>
 </html>

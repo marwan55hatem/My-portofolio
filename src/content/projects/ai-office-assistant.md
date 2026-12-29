@@ -14,7 +14,7 @@ order: 1
 task: "Focus tracking on the employee's PC, with reports and chat for managers"
 result: "Camera images never leave the PC; 500+ automated tests"
 ---
-![Team report with focus, distraction, away time and attendance, shown with sample data](../../assets/projects/ai-office-assistant.png)
+![Office Assistant website, with the line Focus, measured. Privately. above a team focus chart with example data](../../assets/projects/ai-office-assistant-cover.png)
 
 ## The problem
 

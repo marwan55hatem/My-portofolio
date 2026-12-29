@@ -13,7 +13,7 @@ order: 2
 task: "Business questions answered from uploaded sales data, in English or Arabic"
 result: "Figures come from executed code with evidence; 1,000+ automated tests"
 ---
-![Dashboard with headline figures, revenue trend and a list of what needs attention, shown with synthetic data](../../assets/projects/ai-analyst-platform.png)
+![Analyst logo above a revenue forecast chart, shown with synthetic data](../../assets/projects/ai-analyst-platform-cover.png)
 
 ## The problem
 
